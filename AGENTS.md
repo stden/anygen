@@ -71,7 +71,7 @@ features/
 ### Запуск тестов в CI/CD
 - GitHub Actions автоматически запускает behave тесты при push и pull requests.
 - Workflow файл: `.github/workflows/codev-tests.yml`
-- Тесты выполняются на Python 3.10 с использованием uv.
+- Тесты выполняются на Python 3.15 с использованием uv.
 - Результаты тестов сохраняются как артефакты (retention: 7 дней).
 
 ## Руководство по коммитам и Pull Request
