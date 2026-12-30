@@ -1,0 +1,44 @@
+name: Lint
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  lint:
+    name: Run Linters
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Python linters and yamllint
+        run: |
+          python -m pip install --upgrade pip
+          pip install ruff mypy yamllint
+
+      - name: Run ruff
+        run: ruff check .
+
+      - name: Run mypy
+        run: mypy features tests
+
+      - name: Run yamllint
+        run: yamllint .
+
+      - name: Run shellcheck
+        run: shellcheck -S warning scripts/*.sh
+
+      - name: Run actionlint
+        run: |
+          bash <(curl -sSfL https://raw.githubusercontent.com/rhysd/actionlint/main/scripts/download-actionlint.bash)
+          ./actionlint
